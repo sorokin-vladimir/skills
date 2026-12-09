@@ -1,3 +1,4 @@
 plugins/*/evals/results/
+evals/results/
 specs/
 __pycache__/

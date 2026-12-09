@@ -1,0 +1,3 @@
+plugins/*/evals/results/
+specs/
+__pycache__/

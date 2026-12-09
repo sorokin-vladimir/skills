@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "sorokin-skills",
+  "description": "Portable agent skills for development and communication.",
+  "owner": {
+    "name": "Vladimir Sorokin",
+    "url": "https://github.com/sorokin-vladimir"
+  },
+  "plugins": [
+    {
+      "name": "sorokin-dev",
+      "source": "./plugins/sorokin-dev",
+      "version": "0.1.0",
+      "description": "Development skills: commit messages.",
+      "category": "development",
+      "keywords": ["git", "commit", "conventional-commits"]
+    }
+  ]
+}

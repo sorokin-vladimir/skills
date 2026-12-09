@@ -1,0 +1,21 @@
+{
+  "name": "sorokin-dev",
+  "version": "0.1.0",
+  "description": "Development skills: commit messages.",
+  "author": {
+    "name": "Vladimir Sorokin",
+    "url": "https://github.com/sorokin-vladimir"
+  },
+  "homepage": "https://github.com/sorokin-vladimir/skills",
+  "repository": "https://github.com/sorokin-vladimir/skills",
+  "license": "MIT",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "sorokin-dev",
+    "shortDescription": "Commit messages that work as the project's changelog.",
+    "developerName": "Vladimir Sorokin",
+    "category": "Coding",
+    "capabilities": ["Interactive", "Read"],
+    "defaultPrompt": ["Write a commit message for the staged changes"]
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "sorokin-dev",
+  "version": "0.1.0",
+  "description": "Development skills: commit messages.",
+  "author": {
+    "name": "Vladimir Sorokin",
+    "url": "https://github.com/sorokin-vladimir"
+  },
+  "homepage": "https://github.com/sorokin-vladimir/skills",
+  "repository": "https://github.com/sorokin-vladimir/skills",
+  "license": "MIT",
+  "skills": "./skills"
+}

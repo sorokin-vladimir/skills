@@ -1,0 +1,59 @@
+# sorokin-skills
+
+[Русская версия](README.ru.md)
+
+Agent skills that work across hosts: Claude Code and Codex first, any agent that reads the [Agent Skills](https://agentskills.io) format after that.
+
+## Plugins
+
+| Plugin | Skills |
+|---|---|
+| `sorokin-dev` | [`commit-message`](plugins/sorokin-dev/skills/commit-message/README.md): Conventional Commits messages whose body records why the change was made, so the history works as a changelog. |
+
+More are on the way: Telegram and email workflows, browser automation through Chrome DevTools, a development orchestrator, and a secret guard for agents.
+
+## Install
+
+**Claude Code**
+
+```
+/plugin marketplace add sorokin-vladimir/skills
+/plugin install sorokin-dev@sorokin-skills
+```
+
+Then turn on auto-update for the `sorokin-skills` marketplace in `/plugin`: Claude Code leaves it off for third-party marketplaces, and without it new versions do not arrive.
+
+**Codex**
+
+```sh
+codex plugin marketplace add sorokin-vladimir/skills
+codex plugin add sorokin-dev@sorokin-skills
+```
+
+Codex updates plugins when it starts. Start a new session after installing.
+
+**Other agents** (Cursor, Gemini CLI, OpenCode and others)
+
+```sh
+npx skills add sorokin-vladimir/skills
+```
+
+Update with `npx skills update`.
+
+## Settings
+
+Skills read `~/.config/sorokin-skills/config.toml`, one section per skill. A project can override any value in `.sorokin-skills.toml` at its root. A skill asks for its settings on first use and writes them for you; ask it to reconfigure to change them.
+
+## Changelog from commits
+
+The history is written in Conventional Commits, so [git-cliff](https://git-cliff.org) turns it into a changelog:
+
+```sh
+git cliff -o CHANGELOG.md
+```
+
+This repo ships its own [`cliff.toml`](cliff.toml) as an example.
+
+## License
+
+[MIT](LICENSE)

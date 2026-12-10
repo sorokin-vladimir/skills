@@ -9,7 +9,7 @@ Agent skills that work across hosts: Claude Code and Codex first, any agent that
 | Plugin | Skills |
 |---|---|
 | `sorokin-dev` | [`commit-message`](plugins/sorokin-dev/skills/commit-message/README.md): Conventional Commits messages whose body records why the change was made, so the history works as a changelog. |
-| `secret-guard` | `secret-guard`: how to work when [secret-guard](https://github.com/sorokin-vladimir/secret-guard) keeps secret values out of the agent's context. The plugin lives in that repo; the protection itself needs the `secret-guard` binary and its `install` command. |
+| `secret-guard` | [`secret-guard`](https://github.com/sorokin-vladimir/secret-guard): how to work when secret-guard keeps secret values out of the agent's context. The plugin lives in that repo; the protection itself needs the `secret-guard` binary, see [below](#secret-guard). |
 
 More are on the way: Telegram and email workflows, browser automation through Chrome DevTools, and a development orchestrator.
 
@@ -40,6 +40,14 @@ npx skills add sorokin-vladimir/skills
 ```
 
 Update with `npx skills update`.
+
+### secret-guard
+
+The plugin only teaches the agent how to work without the values. The protection itself comes from the `secret-guard` binary, set up once per project:
+
+1. Install the binary: [secret-guard › Install](https://github.com/sorokin-vladimir/secret-guard#install) (Homebrew, prebuilt binaries or `go install`).
+2. In the project: `secret-guard install --host claude` and/or `--host codex`, then `secret-guard doctor`. [Set up a project](https://github.com/sorokin-vladimir/secret-guard#set-up-a-project) has the details.
+3. Install the plugin from this marketplace, as above, with `secret-guard` in place of `sorokin-dev`: `/plugin install secret-guard@sorokin-skills` in Claude Code, `codex plugin add secret-guard@sorokin-skills` in Codex. Other agents get it from its own repo: `npx skills add sorokin-vladimir/secret-guard`.
 
 ## Settings
 

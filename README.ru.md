@@ -9,7 +9,7 @@
 | Плагин | Скиллы |
 |---|---|
 | `sorokin-dev` | [`commit-message`](plugins/sorokin-dev/skills/commit-message/README.ru.md): сообщения коммитов в формате Conventional Commits, где body объясняет, почему сделано изменение. Так история коммитов работает как changelog. |
-| `secret-guard` | `secret-guard`: как работать, когда [secret-guard](https://github.com/sorokin-vladimir/secret-guard) не пускает значения секретов в контекст агента. Плагин живёт в том репо; для самой защиты нужны бинарь `secret-guard` и его команда `install`. |
+| `secret-guard` | [`secret-guard`](https://github.com/sorokin-vladimir/secret-guard/blob/main/README.ru.md): как работать, когда secret-guard не пускает значения секретов в контекст агента. Плагин живёт в том репо; для самой защиты нужен бинарь `secret-guard`, см. [ниже](#secret-guard). |
 
 Дальше будут: сценарии для Telegram и почты, автоматизация браузера через Chrome DevTools и оркестратор разработки.
 
@@ -40,6 +40,14 @@ npx skills add sorokin-vladimir/skills
 ```
 
 Обновление: `npx skills update`.
+
+### secret-guard
+
+Плагин только учит агента работать без значений. Саму защиту даёт бинарь `secret-guard`, который один раз настраивается в проекте:
+
+1. Поставь бинарь: [secret-guard › Установка](https://github.com/sorokin-vladimir/secret-guard/blob/main/README.ru.md#установка) (Homebrew, готовые бинари или `go install`).
+2. В проекте: `secret-guard install --host claude` и/или `--host codex`, потом `secret-guard doctor`. Подробности в разделе [Настройка проекта](https://github.com/sorokin-vladimir/secret-guard/blob/main/README.ru.md#настройка-проекта).
+3. Поставь плагин из этого маркетплейса, как выше, только `secret-guard` вместо `sorokin-dev`: `/plugin install secret-guard@sorokin-skills` в Claude Code, `codex plugin add secret-guard@sorokin-skills` в Codex. Другие агенты берут его из своего репо: `npx skills add sorokin-vladimir/secret-guard`.
 
 ## Настройки
 

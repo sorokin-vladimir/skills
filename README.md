@@ -22,7 +22,7 @@ More are on the way: Telegram and email workflows, browser automation through Ch
 /plugin install sorokin-dev@sorokin-skills
 ```
 
-Then turn on auto-update for the `sorokin-skills` marketplace in `/plugin`: Claude Code leaves it off for third-party marketplaces, and without it new versions do not arrive.
+Then turn on auto-update: in `/plugin`, open the **Marketplaces** tab, select `sorokin-skills` and turn it on there (the plugin's own page has no such switch). Claude Code leaves it off for third-party marketplaces, and without it new versions do not arrive.
 
 **Codex**
 

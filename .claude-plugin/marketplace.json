@@ -23,7 +23,7 @@
       "name": "secret-guard",
       "source": {
         "source": "git-subdir",
-        "url": "sorokin-vladimir/secret-guard",
+        "url": "https://github.com/sorokin-vladimir/secret-guard.git",
         "path": "plugins/secret-guard"
       },
       "description": "Tells the agent how to work when secret-guard keeps secret values out of its context.",

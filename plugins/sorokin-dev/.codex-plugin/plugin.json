@@ -1,6 +1,6 @@
 {
   "name": "sorokin-dev",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "Development skills: commit messages.",
   "author": {
     "name": "Vladimir Sorokin",
@@ -15,7 +15,12 @@
     "shortDescription": "Commit messages as changelog",
     "developerName": "Vladimir Sorokin",
     "category": "Coding",
-    "capabilities": ["Interactive", "Read"],
-    "defaultPrompt": ["Write a commit message for the staged changes"]
+    "capabilities": [
+      "Interactive",
+      "Read"
+    ],
+    "defaultPrompt": [
+      "Write a commit message for the staged changes"
+    ]
   }
 }

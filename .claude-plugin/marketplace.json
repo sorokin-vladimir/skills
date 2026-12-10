@@ -10,10 +10,14 @@
     {
       "name": "sorokin-dev",
       "source": "./plugins/sorokin-dev",
-      "version": "0.1.0",
+      "version": "1.0.0",
       "description": "Development skills: commit messages.",
       "category": "development",
-      "keywords": ["git", "commit", "conventional-commits"]
+      "keywords": [
+        "git",
+        "commit",
+        "conventional-commits"
+      ]
     },
     {
       "name": "secret-guard",
@@ -24,7 +28,11 @@
       },
       "description": "Tells the agent how to work when secret-guard keeps secret values out of its context.",
       "category": "security",
-      "keywords": ["secrets", "security", "dotenv"]
+      "keywords": [
+        "secrets",
+        "security",
+        "dotenv"
+      ]
     }
   ]
 }

@@ -5,15 +5,37 @@ on:
     branches: [main]
   pull_request:
 
+permissions: {}
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   check:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-python@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          python-version: "3.12"
-      - name: Unit tests
-        run: python -m unittest discover -s tests
-      - name: Skills and manifests
-        run: python scripts/manifests.py check
+          # The secret scan reads the whole history.
+          fetch-depth: 0
+          persist-credentials: false
+
+      # The tools at the versions mise.toml pins, the same ones the git hook runs.
+      - uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
+
+      - name: test
+        run: mise run test
+      - name: manifests
+        run: mise run manifests
+      - name: actions
+        run: mise run actions
+      - name: secrets
+        run: mise run secrets
+      - name: typos
+        run: mise run typos
+      - name: agents
+        run: mise run agents

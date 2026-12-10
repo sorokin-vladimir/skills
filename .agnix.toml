@@ -1,0 +1,8 @@
+# Lints the plugins, marketplaces and skills shipped from this repository.
+tools = ["claude-code", "codex"]
+
+[rules]
+# Skills stay model-invoked on purpose: the orchestrator and other skills must
+# reach them, and frontmatter holds only name and description so the skills
+# stay portable across hosts.
+disabled_rules = ["CC-SK-006"]

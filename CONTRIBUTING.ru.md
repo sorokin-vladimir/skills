@@ -13,33 +13,53 @@ plugins/<plugin>/.codex-plugin/plugin.json   манифест Codex
 .agents/plugins/marketplace.json             маркетплейс Codex
 ```
 
+## Подготовка
+
+[mise](https://mise.jdx.dev) закрепляет версии всех инструментов, которые нужны репо: Python, git-cliff, lefthook и линтеры.
+
+```sh
+mise install       # инструменты в закреплённых версиях
+mise run hooks     # pre-commit хук
+```
+
+Pre-commit хук запускает `mise run check` и проверяет изменения в индексе на секреты.
+
 ## Проверки
 
 ```sh
-python3 -m unittest discover -s tests
-python3 scripts/manifests.py check
-claude plugin validate .
-claude plugin validate plugins/sorokin-dev
+mise run check     # всё из таблицы ниже, так же, как в CI
 ```
+
+| Задача | Что проверяет |
+|---|---|
+| `test` | unit-тесты скриптов |
+| `manifests` | frontmatter скиллов и совпадение версий во всех манифестах |
+| `actions` | GitHub Actions workflows (jactionlint) |
+| `secrets` | историю git на секреты (betterleaks) |
+| `typos` | опечатки в коде и документации |
+| `agents` | плагины, маркетплейсы и скиллы (agnix) |
+
+`claude plugin validate .` и `claude plugin validate plugins/sorokin-dev` проверяют манифесты так, как их читает Claude Code. Им нужен CLI `claude`, поэтому в CI они не запускаются.
 
 ## Evals
 
 ```sh
-cd plugins/sorokin-dev
-claude plugin eval . --runs 1 --no-publish
+mise run eval
 ```
 
-Кейс состоит из `prompt.md` и `graders/*.md`. Кейсу, которому нужен shell, нужен ещё флаг `--allow-tools Bash`. Результаты пишутся в `evals/results/`, git их игнорирует. В Codex промпты прогоняются вручную и сверяются с graders.
+Задача запускает `claude plugin eval . --runs 1 --no-publish` в `plugins/sorokin-dev`. Кейс состоит из `prompt.md` и `graders/*.md`. Кейсу, которому нужен shell, нужен ещё флаг `--allow-tools Bash`. Результаты пишутся в `evals/results/`, git их игнорирует. В Codex промпты прогоняются вручную и сверяются с graders.
 
 ## Релиз
 
-Версия одна на всю коллекцию. Нужны [git-cliff](https://git-cliff.org) (`brew install git-cliff`) и ключ для подписи: релизные коммиты и теги подписываются.
+Версия одна на всю коллекцию. Нужен ключ для подписи: релизные коммиты и теги подписываются.
 
 ```sh
-python3 scripts/release.py --dry-run    # проверки и версия, которая выйдет
-python3 scripts/release.py              # релиз
-python3 scripts/release.py 1.0.0        # релиз с явной версией
+mise run release --dry-run    # проверки и версия, которая выйдет
+mise run release              # релиз
+mise run release 1.0.0        # релиз с явной версией
 ```
+
+Задача запускает `scripts/release.py` с теми же аргументами.
 
 Скрипт:
 

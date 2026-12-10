@@ -1,0 +1,60 @@
+[tools]
+python = "3.15.3"
+git-cliff = "2.14.2"
+lefthook = "2.3.2"
+"aqua:jdx/jactionlint" = "2.7.1"
+"aqua:betterleaks/betterleaks" = "1.10.1"
+"aqua:crate-ci/typos" = "1.53.0"
+"github:agent-sh/agnix" = "0.66.0"
+
+[tasks.test]
+description = "Run the script tests"
+run = "python -m unittest discover -s tests"
+
+[tasks.manifests]
+description = "Check skill frontmatter and version sync"
+run = "python scripts/manifests.py check"
+
+[tasks.actions]
+description = "Lint the GitHub Actions workflows"
+run = "jactionlint"
+
+[tasks.secrets]
+description = "Scan the git history for secrets (values redacted)"
+run = "betterleaks git --no-banner --redact --verbose ."
+
+[tasks.secrets-staged]
+description = "Scan the staged changes for secrets (values redacted)"
+run = "betterleaks git --pre-commit --staged --no-banner --redact --verbose ."
+
+[tasks.typos]
+description = "Check spelling in code and docs"
+run = "typos"
+
+[tasks.agents]
+description = "Lint the plugins, marketplaces and skills"
+run = "agnix --strict plugins .claude-plugin .agents"
+
+[tasks.check]
+description = "Full check: tests, manifests, actions, secrets, typos, agents"
+run = [
+  { task = "test" },
+  { task = "manifests" },
+  { task = "actions" },
+  { task = "secrets" },
+  { task = "typos" },
+  { task = "agents" },
+]
+
+[tasks.eval]
+description = "Run the sorokin-dev eval suite once per case (needs claude)"
+dir = "plugins/sorokin-dev"
+run = "claude plugin eval . --runs 1 --no-publish"
+
+[tasks.release]
+description = "Cut a release. Usage: mise run release [version] [--push] [--dry-run]"
+run = "python scripts/release.py"
+
+[tasks.hooks]
+description = "Install git hooks via lefthook"
+run = "lefthook install"

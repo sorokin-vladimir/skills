@@ -4,28 +4,38 @@ on:
   push:
     tags: ["v*"]
 
-permissions:
-  contents: write
+permissions: {}
+
+# A newer tag waits for the running release instead of cancelling it.
+concurrency:
+  group: release
+  cancel-in-progress: false
 
 jobs:
   release:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          # git-cliff needs every commit and tag to write the notes.
           fetch-depth: 0
-      - uses: actions/setup-python@v7
+          persist-credentials: false
+
+      # Python and git-cliff at the versions mise.toml pins. No cache: a
+      # poisoned entry could reach the published release.
+      - uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
         with:
-          python-version: "3.12"
+          cache: false
+
       - name: Versions match the tag
         run: python scripts/manifests.py check --tag "$GITHUB_REF_NAME"
+
       - name: Release notes
-        uses: orhun/git-cliff-action@v4
-        with:
-          config: cliff.toml
-          args: --latest --strip header
-        env:
-          OUTPUT: RELEASE_NOTES.md
+        run: git cliff --latest --strip header -o RELEASE_NOTES.md
+
       - name: Publish release
         run: gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --notes-file RELEASE_NOTES.md
         env:

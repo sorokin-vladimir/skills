@@ -12,7 +12,7 @@
   "skills": "./skills/",
   "interface": {
     "displayName": "sorokin-dev",
-    "shortDescription": "Commit messages that work as the project's changelog.",
+    "shortDescription": "Commit messages as changelog",
     "developerName": "Vladimir Sorokin",
     "category": "Coding",
     "capabilities": ["Interactive", "Read"],

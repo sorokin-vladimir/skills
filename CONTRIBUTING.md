@@ -13,33 +13,53 @@ plugins/<plugin>/.codex-plugin/plugin.json   Codex manifest
 .agents/plugins/marketplace.json             Codex marketplace
 ```
 
+## Setup
+
+[mise](https://mise.jdx.dev) pins every tool the repo needs: Python, git-cliff, lefthook and the linters.
+
+```sh
+mise install       # the tools at the pinned versions
+mise run hooks     # the pre-commit hook
+```
+
+The pre-commit hook runs `mise run check` and scans the staged changes for secrets.
+
 ## Checks
 
 ```sh
-python3 -m unittest discover -s tests
-python3 scripts/manifests.py check
-claude plugin validate .
-claude plugin validate plugins/sorokin-dev
+mise run check     # everything below, as CI runs it
 ```
+
+| Task | What it checks |
+|---|---|
+| `test` | unit tests of the scripts |
+| `manifests` | skill frontmatter, versions in sync across manifests |
+| `actions` | GitHub Actions workflows (jactionlint) |
+| `secrets` | the git history for secrets (betterleaks) |
+| `typos` | spelling in code and docs |
+| `agents` | plugins, marketplaces and skills (agnix) |
+
+`claude plugin validate .` and `claude plugin validate plugins/sorokin-dev` check the manifests the way Claude Code reads them; they need the `claude` CLI, so CI does not run them.
 
 ## Evals
 
 ```sh
-cd plugins/sorokin-dev
-claude plugin eval . --runs 1 --no-publish
+mise run eval
 ```
 
-Each case is `prompt.md` plus `graders/*.md`. A case that needs a shell also needs `--allow-tools Bash`. Results land in `evals/results/`, which git ignores. In Codex, run the prompts by hand and check them against the graders.
+The task runs `claude plugin eval . --runs 1 --no-publish` in `plugins/sorokin-dev`. Each case is `prompt.md` plus `graders/*.md`. A case that needs a shell also needs `--allow-tools Bash`. Results land in `evals/results/`, which git ignores. In Codex, run the prompts by hand and check them against the graders.
 
 ## Release
 
-One version for the whole collection. Needs [git-cliff](https://git-cliff.org) (`brew install git-cliff`) and a signing key: release commits and tags are signed.
+One version for the whole collection. Needs a signing key: release commits and tags are signed.
 
 ```sh
-python3 scripts/release.py --dry-run    # checks and the version it would release
-python3 scripts/release.py              # release
-python3 scripts/release.py 1.0.0        # release an explicit version
+mise run release --dry-run    # checks and the version it would release
+mise run release              # release
+mise run release 1.0.0        # release an explicit version
 ```
+
+The task runs `scripts/release.py` with the same arguments.
 
 The script:
 

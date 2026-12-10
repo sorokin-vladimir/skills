@@ -1,0 +1,7 @@
+pre-commit:
+  commands:
+    check:
+      run: mise run check
+    # mise run check scans the committed history; this scans what is about to be committed.
+    secrets-staged:
+      run: mise run secrets-staged

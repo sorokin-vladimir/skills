@@ -4,6 +4,8 @@
 Usage:
   manifests.py check [--tag vX.Y.Z]   validate SKILL.md frontmatter and version sync
   manifests.py bump X.Y.Z             set one version in every manifest
+
+Plugins listed from other repos are left out: each is versioned in its own repo.
 """
 
 from __future__ import annotations
@@ -74,13 +76,20 @@ def check_skills(root: Path) -> list[str]:
     return errors
 
 
+def is_local(plugin: dict) -> bool:
+    """Whether a marketplace entry ships from this repo. A plugin from another
+    repo (git-subdir, github, url) is released there and keeps its own version."""
+    source = plugin.get("source")
+    return not isinstance(source, dict) or source.get("source") == "local"
+
+
 def version_entries(root: Path) -> list[tuple[str, dict, Path]]:
     """Every object carrying a plugin version: (label, object, file it lives in)."""
     entries: list[tuple[str, dict, Path]] = []
     for marketplace in (root / ".claude-plugin/marketplace.json", root / ".agents/plugins/marketplace.json"):
         if marketplace.exists():
             data = json.loads(marketplace.read_text(encoding="utf-8"))
-            for plugin in data.get("plugins", []):
+            for plugin in filter(is_local, data.get("plugins", [])):
                 label = f"{marketplace.relative_to(root)} [{plugin.get('name')}]"
                 entries.append((label, plugin, marketplace))
     for manifest in sorted(root.glob("plugins/*/.*-plugin/plugin.json")):
@@ -112,7 +121,7 @@ def bump(root: Path, version: str) -> None:
         files[path] = json.loads(path.read_text(encoding="utf-8"))
     for path, data in files.items():
         if "plugins" in data:
-            for plugin in data["plugins"]:
+            for plugin in filter(is_local, data["plugins"]):
                 plugin["version"] = version
         else:
             data["version"] = version

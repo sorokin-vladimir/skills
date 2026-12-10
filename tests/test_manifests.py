@@ -100,6 +100,25 @@ class VersionChecks(unittest.TestCase):
         manifests.bump(self.root, "1.2.3")
         self.assertEqual(manifests.check_versions(self.root, tag="v1.2.3"), [])
 
+    def add_external_plugin(self) -> None:
+        for marketplace, source in (
+            (".claude-plugin/marketplace.json", {"source": "git-subdir", "url": "o/ext", "path": "plugins/ext"}),
+            (".agents/plugins/marketplace.json", {"source": "git-subdir", "url": "https://github.com/o/ext.git", "path": "plugins/ext"}),
+        ):
+            path = self.root / marketplace
+            data = json.loads(path.read_text(encoding="utf-8"))
+            data["plugins"].append({"name": "ext", "source": source})
+            write_json(path, data)
+
+    def test_external_plugin_keeps_its_own_version(self) -> None:
+        self.add_external_plugin()
+        self.assertEqual(manifests.check_versions(self.root, tag="v0.1.0"), [])
+        manifests.bump(self.root, "1.2.3")
+        for marketplace in (".claude-plugin/marketplace.json", ".agents/plugins/marketplace.json"):
+            data = json.loads((self.root / marketplace).read_text(encoding="utf-8"))
+            ext = next(p for p in data["plugins"] if p["name"] == "ext")
+            self.assertNotIn("version", ext, marketplace)
+
     def test_bump_rejects_non_semver(self) -> None:
         with self.assertRaises(ValueError):
             manifests.bump(self.root, "1.2")

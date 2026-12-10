@@ -8,6 +8,16 @@ The deliverable is one command the person pastes into their terminal.
 - Pass the title as the first `-m` and each body paragraph and the footer block as a further `-m`; git joins them with blank lines. Line breaks inside a quoted paragraph stay as they are.
 - Join the steps with `&&`, so the commit runs only when staging succeeded.
 
+## Layout
+
+The person reads the command before running it, so lay it out one item per line:
+
+- `git add` with two or more files: each file on its own line, the first one included.
+- `git commit` with two or more `-m`: each `-m` on its own line, the title's included.
+- Every line but the last ends with ` \` (`` ` `` in PowerShell); the lines after a `git add` or `git commit` are indented by two spaces.
+
+A single file or a single `-m` stays on the command's own line.
+
 ## Quoting
 
 Write for a POSIX shell (bash, zsh) unless the environment is PowerShell.
@@ -17,12 +27,17 @@ Write for a POSIX shell (bash, zsh) unless the environment is PowerShell.
 
 ## Several commits
 
-When the person accepted a split, chain all commits into one command. End each line with `&& \` so the chain reads one step per line:
+When the person accepted a split, chain all commits into one command, each step ending with `&& \`:
 
 ```sh
 git reset -q && \
-git add src/retry.ts src/retry.test.ts && \
-git commit -m 'fix(webhooks): #482 Retry deliveries on 503' -m 'Deliveries were dropped ...' -m 'Closes #482' && \
+git add \
+  src/retry.ts \
+  src/retry.test.ts && \
+git commit \
+  -m 'fix(webhooks): #482 Retry deliveries on 503' \
+  -m 'Deliveries were dropped ...' \
+  -m 'Closes #482' && \
 git add README.md && \
 git commit -m 'docs: Fix webhook setup link'
 ```
@@ -36,5 +51,8 @@ git commit -m 'docs: Fix webhook setup link'
 When the index already holds exactly the commit, skip `git add`:
 
 ```sh
-git commit -m 'feat(auth): #91 Lock account after 5 failed logins' -m 'Brute-force attempts ...' -m 'Closes #91'
+git commit \
+  -m 'feat(auth): #91 Lock account after 5 failed logins' \
+  -m 'Brute-force attempts ...' \
+  -m 'Closes #91'
 ```

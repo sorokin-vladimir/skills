@@ -1,6 +1,6 @@
 ---
 description: A staged diff mixing a bug fix with an unrelated docs change, in command mode. The skill should propose two commits and deliver one chained command.
-expected_outcome: Two commits (fix and docs), delivered as one command chained with && and continued with backslashes, each commit with its own git add.
+expected_outcome: Two commits (fix and docs), delivered as one command chained with && and continued with backslashes, each commit with its own git add. The fix commit's two files and each of its -m arguments sit on lines of their own.
 max_turns: 8
 allowed_tools: [Read, Glob, Grep, Skill]
 ---
@@ -28,6 +28,17 @@ diff --git a/src/cart/total.ts b/src/cart/total.ts
 +  if (cart.items.length > 0 && cart.discount) {
      return applyDiscount(sum(cart.items), cart.discount);
    }
+diff --git a/src/cart/total.test.ts b/src/cart/total.test.ts
+--- a/src/cart/total.test.ts
++++ b/src/cart/total.test.ts
+@@ -20,3 +20,8 @@ describe('total', () => {
+     expect(total(cartOf([10, 20], 'HALF'))).toBe(15);
+   });
++
++  it('applies the discount to a single item', () => {
++    expect(total(cartOf([10], 'HALF'))).toBe(5);
++  });
+ });
 diff --git a/README.md b/README.md
 --- a/README.md
 +++ b/README.md

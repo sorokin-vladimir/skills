@@ -9,8 +9,9 @@
 | Плагин | Скиллы |
 |---|---|
 | `sorokin-dev` | [`commit-message`](plugins/sorokin-dev/skills/commit-message/README.ru.md): сообщения коммитов в формате Conventional Commits, где body объясняет, почему сделано изменение. Так история коммитов работает как changelog. |
+| `secret-guard` | `secret-guard`: как работать, когда [secret-guard](https://github.com/sorokin-vladimir/secret-guard) не пускает значения секретов в контекст агента. Плагин живёт в том репо; для самой защиты нужны бинарь `secret-guard` и его команда `install`. |
 
-Дальше будут: сценарии для Telegram и почты, автоматизация браузера через Chrome DevTools, оркестратор разработки и защита секретов от агентов.
+Дальше будут: сценарии для Telegram и почты, автоматизация браузера через Chrome DevTools и оркестратор разработки.
 
 ## Установка
 

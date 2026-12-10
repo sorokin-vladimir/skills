@@ -21,7 +21,6 @@ class FakeGit:
             "git fetch --quiet": "",
             "git rev-parse HEAD": "abc",
             "git rev-parse @{u}": "abc",
-            "git cliff --bumped-version": "v0.2.0",
             "git tag --list v0.2.0": "",
         }
         self.answers.update(overrides)
@@ -77,13 +76,13 @@ class Preflight(Base):
 
 
 class NextVersion(Base):
-    def test_computed_from_commits(self) -> None:
-        self.assertEqual(release.next_version(self.root, FakeGit(), None), "0.2.0")
+    def test_bumps_from_current_version(self) -> None:
+        manifests.bump(self.root, "1.2.3")
+        for bump, want in (("patch", "1.2.4"), ("minor", "1.3.0"), ("major", "2.0.0")):
+            self.assertEqual(release.next_version(self.root, FakeGit(), bump), want, bump)
 
-    def test_explicit_version_wins(self) -> None:
-        git = FakeGit(**{"git tag --list v1.0.0": ""})
-        self.assertEqual(release.next_version(self.root, git, "1.0.0"), "1.0.0")
-        self.assertNotIn("git cliff --bumped-version", git.calls)
+    def test_explicit_version(self) -> None:
+        self.assertEqual(release.next_version(self.root, FakeGit(), "1.0.0"), "1.0.0")
 
     def test_explicit_version_accepts_v_prefix(self) -> None:
         self.assertEqual(release.next_version(self.root, FakeGit(), "v0.2.0"), "0.2.0")
@@ -92,11 +91,6 @@ class NextVersion(Base):
         with self.assertRaises(release.ReleaseError):
             release.next_version(self.root, FakeGit(), "0.2")
 
-    def test_nothing_to_release(self) -> None:
-        git = FakeGit(**{"git cliff --bumped-version": "v0.1.0"})
-        with self.assertRaisesRegex(release.ReleaseError, "nothing to release"):
-            release.next_version(self.root, git, None)
-
     def test_version_must_grow(self) -> None:
         with self.assertRaisesRegex(release.ReleaseError, "greater"):
             release.next_version(self.root, FakeGit(), "0.0.9")
@@ -104,51 +98,42 @@ class NextVersion(Base):
     def test_existing_tag_rejected(self) -> None:
         git = FakeGit(**{"git tag --list v0.2.0": "v0.2.0"})
         with self.assertRaisesRegex(release.ReleaseError, "exists"):
-            release.next_version(self.root, git, None)
+            release.next_version(self.root, git, "minor")
 
 
 class Run(Base):
-    def run_release(self, git: FakeGit, answers: list[str], push: bool = False, dry_run: bool = False) -> None:
+    def run_release(self, git: FakeGit, answers: list[str], dry_run: bool = False) -> list[str]:
         replies = iter(answers)
+        printed: list[str] = []
         release.run(
             self.root,
             git,
             version="0.2.0",
-            push=push,
             dry_run=dry_run,
             ask=lambda _prompt: next(replies),
-            out=lambda _text: None,
+            out=printed.append,
         )
+        return printed
 
-    def test_full_release_commits_tags_and_pushes(self) -> None:
+    def test_release_commits_and_tags_without_pushing(self) -> None:
         git = FakeGit()
-        self.run_release(git, answers=["y", "y"])
+        printed = self.run_release(git, answers=["y"])
         self.assertEqual(manifests.check_versions(self.root, tag="v0.2.0"), [])
         self.assertIn("git cliff --tag v0.2.0 -o CHANGELOG.md", git.calls)
         commit = next(c for c in git.calls if c.startswith("git commit"))
         self.assertIn("-S", commit)
         self.assertIn("chore: Release v0.2.0", commit)
         self.assertIn("git tag -s v0.2.0 -m Release v0.2.0", git.calls)
-        self.assertEqual(git.calls[-2:], ["git push", "git push origin v0.2.0"])
+        self.assertFalse(any(c.startswith("git push") for c in git.calls))
+        self.assertIn("git push origin main --follow-tags", printed[-1])
 
     def test_staging_names_changelog_and_every_manifest(self) -> None:
         git = FakeGit()
-        self.run_release(git, answers=["y", "n"])
+        self.run_release(git, answers=["y"])
         add = next(c for c in git.calls if c.startswith("git add"))
         for path in ("CHANGELOG.md", ".claude-plugin/marketplace.json", ".agents/plugins/marketplace.json",
                      "plugins/dev/.claude-plugin/plugin.json", "plugins/dev/.codex-plugin/plugin.json"):
             self.assertIn(path, add)
-
-    def test_declined_push_leaves_commit_and_tag_local(self) -> None:
-        git = FakeGit()
-        self.run_release(git, answers=["y", "n"])
-        self.assertIn("git tag -s v0.2.0 -m Release v0.2.0", git.calls)
-        self.assertFalse(any(c.startswith("git push") for c in git.calls))
-
-    def test_push_flag_skips_the_push_question(self) -> None:
-        git = FakeGit()
-        self.run_release(git, answers=["y"], push=True)
-        self.assertIn("git push origin v0.2.0", git.calls)
 
     def test_declined_commit_restores_files(self) -> None:
         git = FakeGit()

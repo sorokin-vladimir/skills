@@ -52,8 +52,12 @@ dir = "plugins/sorokin-dev"
 run = "claude plugin eval . --runs 1 --no-publish"
 
 [tasks.release]
-description = "Cut a release. Usage: mise run release [version] [--push] [--dry-run]"
+description = "Cut a release: manifests, CHANGELOG, signed commit and tag (no push). Usage: mise run release <major|minor|patch|X.Y.Z> [--dry-run]"
 run = "python scripts/release.py"
+
+[tasks.release-notes]
+description = "Preview the notes of the next release"
+run = "git cliff --unreleased --strip header"
 
 [tasks.hooks]
 description = "Install git hooks via lefthook"

@@ -1,11 +1,10 @@
 #!/usr/bin/env python3
-"""Cut a release: bump every manifest, write CHANGELOG.md, make a signed commit and tag, push.
+"""Cut a release: bump every manifest, write CHANGELOG.md, make a signed commit and tag.
 
 Usage:
-  release.py [VERSION] [--push] [--dry-run]
+  release.py <major|minor|patch|X.Y.Z> [--dry-run]
 
-Without VERSION, git-cliff computes it from the Conventional Commits since the
-last tag. Asks before committing and, without --push, before pushing.
+Asks before committing. Does not push: it prints the push command.
 """
 
 from __future__ import annotations
@@ -65,14 +64,18 @@ def preflight(root: Path, git: Git, has_cliff: bool) -> list[str]:
     return errors
 
 
-def next_version(root: Path, git: Git, explicit: str | None) -> str:
+def next_version(root: Path, git: Git, bump: str) -> str:
+    """The version to release: the current one bumped, or an explicit X.Y.Z."""
     current = current_version(root)
-    if explicit:
-        version = explicit.removeprefix("v")
+    if bump in ("major", "minor", "patch"):
+        major, minor, patch = parse(current)
+        version = {
+            "major": f"{major + 1}.0.0",
+            "minor": f"{major}.{minor + 1}.0",
+            "patch": f"{major}.{minor}.{patch + 1}",
+        }[bump]
     else:
-        version = git(["git", "cliff", "--bumped-version"]).removeprefix("v")
-        if version == current:
-            raise ReleaseError(f"nothing to release: no feat or fix commits since v{current}")
+        version = bump.removeprefix("v")
     if not manifests.SEMVER_RE.match(version):
         raise ReleaseError(f"not a semver version: {version}")
     if parse(version) <= parse(current):
@@ -108,15 +111,13 @@ def run(
     root: Path,
     git: Git,
     version: str,
-    push: bool,
     dry_run: bool,
     ask: Callable[[str], str] = input,
     out: Callable[[str], None] = print,
 ) -> None:
     tag = f"v{version}"
     if dry_run:
-        out(f"would release {tag}: bump manifests, write {CHANGELOG}, signed commit and tag"
-            + (", push" if push else ""))
+        out(f"would release {tag}: bump manifests, write {CHANGELOG}, signed commit and tag")
         return
 
     manifests.bump(root, version)
@@ -135,20 +136,12 @@ def run(
     if errors:
         raise ReleaseError("\n".join(errors))
     git(["git", "tag", "-s", tag, "-m", f"Release {tag}"])
-    out(f"Committed and tagged {tag}")
-
-    if push or ask(f"Push main and {tag}? [y/N] ").strip().lower() == "y":
-        git(["git", "push"])
-        git(["git", "push", "origin", tag])
-        out(f"Pushed. The release workflow publishes {tag}: gh run list --workflow release --limit 1")
-    else:
-        out(f"Not pushed. When ready: git push && git push origin {tag}")
+    out(f"Tagged {tag}. Review the commit and tag, then run: git push origin main --follow-tags")
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("version", nargs="?", help="X.Y.Z; computed from commits when left out")
-    parser.add_argument("--push", action="store_true", help="push without asking")
+    parser.add_argument("bump", help="major, minor, patch, or an explicit X.Y.Z")
     parser.add_argument("--dry-run", action="store_true", help="run the checks and show the version, change nothing")
     args = parser.parse_args(argv)
     root = Path(__file__).resolve().parent.parent
@@ -158,9 +151,9 @@ def main(argv: list[str] | None = None) -> int:
         errors = preflight(root, git, has_cliff=shutil.which("git-cliff") is not None)
         if errors:
             raise ReleaseError("\n".join(errors))
-        version = next_version(root, git, args.version)
+        version = next_version(root, git, args.bump)
         print(f"Releasing v{version} (current v{current_version(root)})")
-        run(root, git, version, push=args.push, dry_run=args.dry_run)
+        run(root, git, version, dry_run=args.dry_run)
     except ReleaseError as error:
         print(f"release: {error}", file=sys.stderr)
         return 1

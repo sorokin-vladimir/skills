@@ -54,23 +54,26 @@ The task runs `claude plugin eval . --runs 1 --no-publish` in `plugins/sorokin-d
 One version for the whole collection. Needs a signing key: release commits and tags are signed.
 
 ```sh
-mise run release --dry-run    # checks and the version it would release
-mise run release              # release
-mise run release 1.0.0        # release an explicit version
+mise run release-notes            # what goes into the next release
+mise run release minor            # or major, patch, or an explicit 1.2.3
+git push origin main --follow-tags
 ```
 
-The task runs `scripts/release.py` with the same arguments.
+`feat` calls for minor, only `fix` for patch, a breaking change for major (minor while the version is 0.x). `--dry-run` runs the checks and shows the version without changing anything.
 
-The script:
+The task runs `scripts/release.py`, which:
 
 1. Checks that you are on `main`, the working tree is clean, `main` matches `origin`, git-cliff is installed and the manifests agree on the current version.
-2. Picks the version by semver from the Conventional Commits since the last tag (`git cliff --bumped-version`): a breaking change bumps major, `feat` bumps minor, only `fix` bumps patch; while the version is 0.x, a breaking change bumps minor. With no `feat` or `fix` since the last tag it stops: pass a version to release anyway.
+2. Takes the version from the current one and the bump.
 3. Writes the version into all four manifests and generates `CHANGELOG.md`, then shows the diff and the new changelog section.
 4. Asks before committing. On no, it restores the manifests and the changelog.
 5. Makes a signed commit `chore: Release vX.Y.Z` and a signed annotated tag `vX.Y.Z`.
-6. Asks before pushing `main` and the tag (`--push` skips the question). On no, both stay local.
 
-The `release` workflow then checks that every manifest carries the tag's version and publishes a GitHub release with notes from git-cliff. Watch it with `gh run list --workflow release --limit 1`.
+It does not push: review the commit and the tag, then push them with the command above. The `release` workflow then checks that every manifest carries the tag's version and publishes a GitHub release with notes from git-cliff. Watch it with `gh run watch`.
+
+### Plugins from other repos
+
+`secret-guard` is listed in both marketplaces from its own repo through a `git-subdir` source. It is released there, with its own version and its own release flow (see its `CONTRIBUTING.md`), and its marketplace entries carry no version: `manifests.py` leaves them out of `check` and `bump`. When a change here goes with a secret-guard release, such as a new entry or a README link, release secret-guard first and push here after, so links point at a release that exists.
 
 ### By hand
 

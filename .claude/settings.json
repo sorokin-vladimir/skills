@@ -63,7 +63,12 @@
       "Edit(/.claude/settings.json)",
       "Edit(/.claude/settings.local.json)",
       "Edit(~/.claude/settings.json)",
-      "Edit(~/.config/sorokin-skills/**)"
+      "Edit(~/.config/sorokin-skills/**)",
+      "Edit(**/.sorokin-skills.toml)",
+      "Edit(/.codex/**)",
+      "Edit(~/.codex/config.toml)",
+      "Edit(~/.codex/hooks.json)",
+      "Edit(/.git/hooks/**)"
     ],
     "ask": [
       "mcp__claude-vscode__getTerminalCommands"
@@ -90,6 +95,17 @@
             "type": "command",
             "command": "sh -c 'command -v secret-guard >/dev/null 2>&1 || { echo \"secret-guard is not installed: https://github.com/sorokin-vladimir/secret-guard\" >&2; exit 2; }; exec secret-guard hook --host claude'",
             "onFailure": "block"
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "matcher": "startup|resume",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh -c 'command -v secret-guard >/dev/null 2>&1 || { echo \"secret-guard is not installed: https://github.com/sorokin-vladimir/secret-guard\" >&2; exit 2; }; exec secret-guard hook --host claude'"
           }
         ]
       }

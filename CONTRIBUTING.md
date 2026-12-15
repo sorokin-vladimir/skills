@@ -47,7 +47,7 @@ mise run check     # everything below, as CI runs it
 mise run eval
 ```
 
-The task runs `claude plugin eval . --runs 1 --no-publish` in `plugins/sorokin-dev`. Each case is `prompt.md` plus `graders/*.md`. A case that needs a shell also needs `--allow-tools Bash`. Results land in `evals/results/`, which git ignores. In Codex, run the prompts by hand and check them against the graders.
+The task runs `claude plugin eval . --runs 1 --no-publish` in `plugins/sorokin-dev`. Each case is `prompt.md` plus `graders/*.md`. A case that needs a shell also needs `--allow-tools Bash`. Results land in `evals/results/`, which git ignores. In Codex, run the prompts by hand, one at a time, and check them against the graders. Cut phrases such as "you have no shell" first: Codex reads a skill through the shell, so with them it often skips the skill.
 
 ## Release
 

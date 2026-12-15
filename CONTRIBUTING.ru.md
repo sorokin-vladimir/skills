@@ -47,7 +47,7 @@ mise run check     # всё из таблицы ниже, так же, как в
 mise run eval
 ```
 
-Задача запускает `claude plugin eval . --runs 1 --no-publish` в `plugins/sorokin-dev`. Кейс состоит из `prompt.md` и `graders/*.md`. Кейсу, которому нужен shell, нужен ещё флаг `--allow-tools Bash`. Результаты пишутся в `evals/results/`, git их игнорирует. В Codex промпты прогоняются вручную и сверяются с graders.
+Задача запускает `claude plugin eval . --runs 1 --no-publish` в `plugins/sorokin-dev`. Кейс состоит из `prompt.md` и `graders/*.md`. Кейсу, которому нужен shell, нужен ещё флаг `--allow-tools Bash`. Результаты пишутся в `evals/results/`, git их игнорирует. В Codex промпты прогоняются вручную, по одному, и сверяются с graders. Фразы вроде «you have no shell» сначала убери: Codex читает навык через shell и с ними часто его пропускает.
 
 ## Релиз
 

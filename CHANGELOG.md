@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.1 - 2026-12-15
+
+### Fixes
+
+- Fetch secret-guard plugin over HTTPS
+- Keep commit bodies short and about the why
+
 ## 1.0.0 - 2026-12-10
 
 ### Features

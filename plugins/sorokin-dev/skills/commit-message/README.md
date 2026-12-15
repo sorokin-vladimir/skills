@@ -2,7 +2,7 @@
 
 [Русская версия](README.ru.md)
 
-Writes commit messages so that the git history can serve as the project's changelog: a short Conventional Commits title, and a body that says what changed, why, and which decisions were not obvious.
+Writes commit messages so that the git history can serve as the project's changelog: a short Conventional Commits title, and a short body that says why the change was made and why non-obvious decisions were made that way.
 
 The skill only writes. You stage and commit, or paste the command it gives you.
 

@@ -5,7 +5,7 @@ description: Commit message writing in Conventional Commits format, with a body 
 
 # Commit message
 
-You write the message; the person makes the commit. Your output is text, or a command the person runs. The project's history is its changelog: a reader months from now must learn from each message what changed and why.
+You write the message; the person makes the commit. Your output is text, or a command the person runs. The project's history is its changelog: a reader months from now must learn what changed from the title and why from the body.
 
 ## 1. Settings
 
@@ -59,9 +59,9 @@ One logical change per commit. When the change set mixes unrelated changes (a bu
 ```
 type(scope)!: #123 subject
 
-What changed and why, in a paragraph or two
+Why the change was made, in one to three sentences
 
-Non-obvious decisions: rejected alternatives, constraints, gotchas
+Why a non-obvious decision was made this way, when there is one
 
 Impact:
 - Config: NEW_VAR, default 3
@@ -82,8 +82,12 @@ Co-Authored-By: ...
 
 **Body**
 
-- The first paragraph says what changed and why. It is the core of the message.
-- Then the non-obvious decisions, when there are any: rejected alternatives, constraints, gotchas a reader would trip on.
+- Make the body as short as it can be without losing meaning. Most commits need one short paragraph. This holds even when the history writes long bodies.
+- The first paragraph says why the change was made, in one to three sentences. It is the core of the message. The diff shows what changed, so name the what only as far as the why needs it to make sense.
+- When the change holds a non-obvious decision, say why it was made this way, in a sentence or two.
+- Mention a rejected alternative only when the current choice is hard to understand without it.
+- Leave out what the diff already shows: how the code works, lists of cases, names of files and functions, tests added. Say each fact once: a migration, config key, dependency or deprecation goes in the Impact block only, and a behavior change the title or the first paragraph states needs no Impact item.
+- Once the draft is done, cut it: drop every sentence whose loss would not change what the reader understands or does.
 - Use a bullet list when the commit holds several changes.
 - Each paragraph and each bullet item ends on its last word, with no closing punctuation. Sentences inside a paragraph keep their periods; only the final mark goes. The `Impact:` label keeps its colon, and a closing bracket, quote or backtick that pairs an earlier one stays.
 - Wrap lines at `body_wrap` characters; with `0`, one line per paragraph.
@@ -125,7 +129,9 @@ Before you deliver, check each point:
 - The title is Conventional Commits and fits 50 characters, or 70 with a reason.
 - Every reason traces to evidence from step 3.
 - The task id, if any, came from the request, the conversation or the branch name.
+- The body leads with the why, and no sentence of it can go without losing meaning.
+- Every non-obvious decision in the diff has its reason in the body.
 - No paragraph or bullet item ends with punctuation.
-- Every migration, config change, dependency change, deprecation or behavior change in the diff appears in the Impact block.
+- Every migration, config change, dependency change and deprecation in the diff appears in the Impact block, and so does every behavior change the title or the first paragraph does not already state.
 - The footers match the settings.
 - No `git add` or `git commit` has been run by you.

@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.1.0 - 2026-12-16
+
+### Features
+
+- Add clarify skill
+
+### Documentation
+
+- Say how to run the evals in Codex
+
+### Build and CI
+
+- Share reference files between skills
+
 ## 1.0.1 - 2026-12-15
 
 ### Fixes

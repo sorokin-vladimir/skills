@@ -8,7 +8,7 @@ Agent skills that work across hosts: Claude Code and Codex first, any agent that
 
 | Plugin | Skills |
 |---|---|
-| `sorokin-dev` | [`commit-message`](plugins/sorokin-dev/skills/commit-message/README.md): Conventional Commits messages whose body records why the change was made, so the history works as a changelog. |
+| `sorokin-dev` | [`clarify`](plugins/sorokin-dev/skills/clarify/README.md): an interview that settles what is needed, why, and what is out of scope, before planning or building.<br>[`commit-message`](plugins/sorokin-dev/skills/commit-message/README.md): Conventional Commits messages whose body records why the change was made, so the history works as a changelog. |
 | `secret-guard` | [`secret-guard`](https://github.com/sorokin-vladimir/secret-guard): how to work when secret-guard keeps secret values out of the agent's context. The plugin lives in that repo; the protection itself needs the `secret-guard` binary, see [below](#secret-guard). |
 
 More are on the way: Telegram and email workflows, browser automation through Chrome DevTools, and a development orchestrator.

@@ -6,6 +6,7 @@
 
 ```
 plugins/<plugin>/skills/<skill>/SKILL.md     скилл; во frontmatter только name и description
+plugins/<plugin>/shared/                     справочные файлы для нескольких скиллов, см. ниже
 plugins/<plugin>/evals/<case>/               кейсы для `claude plugin eval`
 plugins/<plugin>/.claude-plugin/plugin.json  манифест Claude Code
 plugins/<plugin>/.codex-plugin/plugin.json   манифест Codex
@@ -34,6 +35,7 @@ mise run check     # всё из таблицы ниже, так же, как в
 |---|---|
 | `test` | unit-тесты скриптов |
 | `manifests` | frontmatter скиллов и совпадение версий во всех манифестах |
+| `shared-check` | копии общих справочных файлов совпадают с исходником |
 | `actions` | GitHub Actions workflows (jactionlint) |
 | `secrets` | историю git на секреты (betterleaks) |
 | `typos` | опечатки в коде и документации |
@@ -41,13 +43,21 @@ mise run check     # всё из таблицы ниже, так же, как в
 
 `claude plugin validate .` и `claude plugin validate plugins/sorokin-dev` проверяют манифесты так, как их читает Claude Code. Им нужен CLI `claude`, поэтому в CI они не запускаются.
 
+## Общие справочные файлы
+
+```sh
+mise run shared
+```
+
+Скилл, установленный отдельно, не видит файлов за пределами своей папки, поэтому файл, который нужен нескольким скиллам, копируется в каждый из них. Правь исходник в `plugins/<plugin>/shared/`, потом запусти задачу: она запишет `references/<файл>` в каждый скилл, чей `SKILL.md` на него ссылается. Исходник и копии коммить вместе.
+
 ## Evals
 
 ```sh
 mise run eval
 ```
 
-Задача запускает `claude plugin eval . --runs 1 --no-publish` в `plugins/sorokin-dev`. Кейс состоит из `prompt.md` и `graders/*.md`. Кейсу, которому нужен shell, нужен ещё флаг `--allow-tools Bash`. Результаты пишутся в `evals/results/`, git их игнорирует. В Codex промпты прогоняются вручную, по одному, и сверяются с graders. Фразы вроде «you have no shell» сначала убери: Codex читает навык через shell и с ними часто его пропускает.
+Задача запускает `claude plugin eval . --runs 1 --judge-model sonnet --no-publish` в `plugins/sorokin-dev`. Судья по умолчанию, Haiku, в кейсах `clarify` проваливал правильные ответы. Кейс состоит из `prompt.md` и `graders/*.md`. Кейсу, которому нужен shell, нужен ещё флаг `--allow-tools Bash`. Результаты пишутся в `evals/results/`, git их игнорирует. В Codex промпты прогоняются вручную, по одному, и сверяются с graders. Фразы вроде «you have no shell» сначала убери: Codex читает навык через shell и с ними часто его пропускает.
 
 ## Релиз
 

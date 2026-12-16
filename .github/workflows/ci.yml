@@ -31,6 +31,8 @@ jobs:
         run: mise run test
       - name: manifests
         run: mise run manifests
+      - name: shared files
+        run: mise run shared-check
       - name: actions
         run: mise run actions
       - name: secrets

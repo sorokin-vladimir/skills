@@ -6,6 +6,7 @@
 
 ```
 plugins/<plugin>/skills/<skill>/SKILL.md     the skill; only name and description in frontmatter
+plugins/<plugin>/shared/                     reference files several skills use, see below
 plugins/<plugin>/evals/<case>/               eval cases for `claude plugin eval`
 plugins/<plugin>/.claude-plugin/plugin.json  Claude Code manifest
 plugins/<plugin>/.codex-plugin/plugin.json   Codex manifest
@@ -34,6 +35,7 @@ mise run check     # everything below, as CI runs it
 |---|---|
 | `test` | unit tests of the scripts |
 | `manifests` | skill frontmatter, versions in sync across manifests |
+| `shared-check` | the copies of shared reference files match their source |
 | `actions` | GitHub Actions workflows (jactionlint) |
 | `secrets` | the git history for secrets (betterleaks) |
 | `typos` | spelling in code and docs |
@@ -41,13 +43,21 @@ mise run check     # everything below, as CI runs it
 
 `claude plugin validate .` and `claude plugin validate plugins/sorokin-dev` check the manifests the way Claude Code reads them; they need the `claude` CLI, so CI does not run them.
 
+## Shared reference files
+
+```sh
+mise run shared
+```
+
+A skill installed on its own cannot read files outside its folder, so a file several skills use is copied into each of them. Edit the source in `plugins/<plugin>/shared/`, then run the task: it writes `references/<file>` into every skill whose `SKILL.md` links it. Commit the source and the copies together.
+
 ## Evals
 
 ```sh
 mise run eval
 ```
 
-The task runs `claude plugin eval . --runs 1 --no-publish` in `plugins/sorokin-dev`. Each case is `prompt.md` plus `graders/*.md`. A case that needs a shell also needs `--allow-tools Bash`. Results land in `evals/results/`, which git ignores. In Codex, run the prompts by hand, one at a time, and check them against the graders. Cut phrases such as "you have no shell" first: Codex reads a skill through the shell, so with them it often skips the skill.
+The task runs `claude plugin eval . --runs 1 --judge-model sonnet --no-publish` in `plugins/sorokin-dev`. The default judge, Haiku, failed correct replies in the `clarify` cases. Each case is `prompt.md` plus `graders/*.md`. A case that needs a shell also needs `--allow-tools Bash`. Results land in `evals/results/`, which git ignores. In Codex, run the prompts by hand, one at a time, and check them against the graders. Cut phrases such as "you have no shell" first: Codex reads a skill through the shell, so with them it often skips the skill.
 
 ## Release
 

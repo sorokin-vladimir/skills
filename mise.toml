@@ -15,6 +15,14 @@ run = "python -m unittest discover -s tests"
 description = "Check skill frontmatter and version sync"
 run = "python scripts/manifests.py check"
 
+[tasks.shared]
+description = "Copy the shared reference files into the skills that link them"
+run = "python scripts/shared.py sync"
+
+[tasks.shared-check]
+description = "Check that the copies of shared reference files are up to date"
+run = "python scripts/shared.py check"
+
 [tasks.actions]
 description = "Lint the GitHub Actions workflows"
 run = "jactionlint"
@@ -36,10 +44,11 @@ description = "Lint the plugins, marketplaces and skills"
 run = "agnix --strict plugins .claude-plugin .agents"
 
 [tasks.check]
-description = "Full check: tests, manifests, actions, secrets, typos, agents"
+description = "Full check: tests, manifests, shared files, actions, secrets, typos, agents"
 run = [
   { task = "test" },
   { task = "manifests" },
+  { task = "shared-check" },
   { task = "actions" },
   { task = "secrets" },
   { task = "typos" },
@@ -49,7 +58,7 @@ run = [
 [tasks.eval]
 description = "Run the sorokin-dev eval suite once per case (needs claude)"
 dir = "plugins/sorokin-dev"
-run = "claude plugin eval . --runs 1 --no-publish"
+run = "claude plugin eval . --runs 1 --judge-model sonnet --no-publish"
 
 [tasks.release]
 description = "Cut a release: manifests, CHANGELOG, signed commit and tag (no push). Usage: mise run release <major|minor|patch|X.Y.Z> [--dry-run]"

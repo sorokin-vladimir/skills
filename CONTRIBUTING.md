@@ -57,7 +57,7 @@ A skill installed on its own cannot read files outside its folder, so a file sev
 mise run eval
 ```
 
-The task runs `claude plugin eval . --runs 1 --judge-model sonnet --no-publish` in `plugins/sorokin-dev`. The default judge, Haiku, failed correct replies in the `clarify` cases. Each case is `prompt.md` plus `graders/*.md`. A case that needs a shell also needs `--allow-tools Bash`. Results land in `evals/results/`, which git ignores. In Codex, run the prompts by hand, one at a time, and check them against the graders. Cut phrases such as "you have no shell" first: Codex reads a skill through the shell, so with them it often skips the skill.
+The task runs `claude plugin eval . --runs 1 --judge-model sonnet --no-publish` in `plugins/sorokin-dev`. The default judge, Haiku, failed correct replies in the `clarify` cases. An `llm` grader judges the reply without the case's prompt, so a rubric must carry the context it needs, such as what the request ruled out. Where a word list does the job, a `regex` grader gives a steadier answer; it runs on JavaScript regular expressions, so case-insensitive matching is `flags: i`, not `(?i)`. Each case is `prompt.md` plus `graders/*.md`. A case that needs a shell also needs `--allow-tools Bash`. Results land in `evals/results/`, which git ignores. In Codex, run the prompts by hand, one at a time, and check them against the graders. Cut phrases such as "you have no shell" first: Codex reads a skill through the shell, so with them it often skips the skill.
 
 ## Release
 

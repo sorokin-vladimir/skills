@@ -57,7 +57,7 @@ mise run shared
 mise run eval
 ```
 
-Задача запускает `claude plugin eval . --runs 1 --judge-model sonnet --no-publish` в `plugins/sorokin-dev`. Судья по умолчанию, Haiku, в кейсах `clarify` проваливал правильные ответы. Кейс состоит из `prompt.md` и `graders/*.md`. Кейсу, которому нужен shell, нужен ещё флаг `--allow-tools Bash`. Результаты пишутся в `evals/results/`, git их игнорирует. В Codex промпты прогоняются вручную, по одному, и сверяются с graders. Фразы вроде «you have no shell» сначала убери: Codex читает навык через shell и с ними часто его пропускает.
+Задача запускает `claude plugin eval . --runs 1 --judge-model sonnet --no-publish` в `plugins/sorokin-dev`. Судья по умолчанию, Haiku, в кейсах `clarify` проваливал правильные ответы. Grader типа `llm` судит ответ без промпта кейса, поэтому весь нужный контекст, например что запрос исключил, должен быть в самой рубрике. Где хватает списка слов, `regex` даёт более стабильный ответ. Он работает на регулярных выражениях JavaScript, поэтому поиск без учёта регистра задаётся через `flags: i`, а не `(?i)`. Кейс состоит из `prompt.md` и `graders/*.md`. Кейсу, которому нужен shell, нужен ещё флаг `--allow-tools Bash`. Результаты пишутся в `evals/results/`, git их игнорирует. В Codex промпты прогоняются вручную, по одному, и сверяются с graders. Фразы вроде «you have no shell» сначала убери: Codex читает навык через shell и с ними часто его пропускает.
 
 ## Релиз
 

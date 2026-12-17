@@ -8,7 +8,7 @@
 
 | Плагин | Скиллы |
 |---|---|
-| `sorokin-dev` | [`clarify`](plugins/sorokin-dev/skills/clarify/README.ru.md): интервью, которое выясняет, что нужно, зачем и чего не делаем, до планирования и разработки.<br>[`commit-message`](plugins/sorokin-dev/skills/commit-message/README.ru.md): сообщения коммитов в формате Conventional Commits, где body объясняет, почему сделано изменение. Так история коммитов работает как changelog. |
+| `sorokin-dev` | [`acceptance`](plugins/sorokin-dev/skills/acceptance/README.ru.md): критерии приёмки, каждый из которых можно пройти или провалить, до начала работы.<br>[`architecture`](plugins/sorokin-dev/skills/architecture/README.ru.md): решения об устройстве до кода, у каждого причина и отложенные варианты.<br>[`clarify`](plugins/sorokin-dev/skills/clarify/README.ru.md): интервью, которое выясняет, что нужно, зачем и чего не делаем, до планирования и разработки.<br>[`commit-message`](plugins/sorokin-dev/skills/commit-message/README.ru.md): сообщения коммитов в формате Conventional Commits, где body объясняет, почему сделано изменение. Так история коммитов работает как changelog. |
 | `secret-guard` | [`secret-guard`](https://github.com/sorokin-vladimir/secret-guard/blob/main/README.ru.md): как работать, когда secret-guard не пускает значения секретов в контекст агента. Плагин живёт в том репо; для самой защиты нужен бинарь `secret-guard`, см. [ниже](#secret-guard). |
 
 Дальше будут: сценарии для Telegram и почты, автоматизация браузера через Chrome DevTools и оркестратор разработки.

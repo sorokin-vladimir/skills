@@ -7,7 +7,7 @@
     {
       "name": "sorokin-dev",
       "version": "1.1.0",
-      "description": "Development skills: clarifying tasks, commit messages.",
+      "description": "Development skills: clarifying tasks, acceptance criteria, design decisions, commit messages.",
       "source": {
         "source": "local",
         "path": "./plugins/sorokin-dev"

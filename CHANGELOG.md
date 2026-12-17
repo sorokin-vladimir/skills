@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.2.0 - 2026-12-17
+
+### Features
+
+- Add acceptance skill
+- Add architecture skill
+
 ## 1.1.0 - 2026-12-16
 
 ### Features

@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.1 - 2026-12-20
+
+### Features
+
+- Draft clarify summary first, ask only forks
+
 ## 1.2.0 - 2026-12-17
 
 ### Features

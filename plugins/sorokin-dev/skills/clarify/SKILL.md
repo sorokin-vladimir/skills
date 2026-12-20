@@ -28,9 +28,13 @@ Once the person agrees to the list, put the epic and its parts where the project
 | Limit | the main constraint |
 | Out of scope | what will not be done |
 
-Go through the items before writing any question. An item the request states is settled in the person's words, even when you could make it sharper. When all six are settled, your reply is the summary, with no questions before it.
+The six items are what the summary holds, not a list of questions. Start from a draft of the summary in the format of step 3 and fill every item yourself: from the request, from what you found, or with your own reading, marked "(guess)". An item the request states is settled in the person's words, even when you could make it sharper: do not add a guess to it, and do not doubt the evidence the request gives.
 
-A round holds at most one question per open item, so six at the very most. Evidence and change depend on the problem: while the problem is unknown, they wait for the next round. Dig deeper there too, where the answers show it is needed. A question that settles no item belongs to a later step, so leave it there: exact thresholds and edge cases to testing; technical limits, data fields, logistics and ways to fix or roll back to design.
+Then ask only about an item marked "(guess)", and only when the guess could be wrong in a way that changes the work; test it with the rules in "What makes a question". An item without the mark is settled and gets no question, however much more you could learn about it or doubt it. After a draft, one to three questions are usually enough. Why now, limit and out of scope rarely need one: the guess in the draft is enough, and the person corrects it when confirming. The reply is the draft, then the progress bar and the questions. When no guess needs a question, the draft is the summary to confirm, with no questions before it.
+
+When the problem itself is unknown, there is nothing to draft yet. The round asks about the problem, plus who has it or how big the job is when that does not depend on the problem. Evidence and change wait for the next round; why now, limit and out of scope wait for the draft, where they are guesses. Dig deeper there, where the answers show it is needed.
+
+A round holds at most one question per item, so six at the very most, and most rounds need far fewer. A question that settles no item belongs to a later step, so leave it there: exact thresholds and edge cases to testing; technical limits, data fields, logistics, dates, what the result looks like and what goes into it to design.
 
 **Evidence.** The stated problem, or the solution asked for, may miss the real cause. Look for proof in what you can reach. When nothing supports the problem, ask "how do we know?".
 

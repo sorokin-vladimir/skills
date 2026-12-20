@@ -6,7 +6,8 @@ An interview that settles what you need, why, and what stays out of scope, befor
 
 ## What it does
 
-- Asks in rounds. Every question comes with a suggested answer, so "yes" is often enough.
+- Drafts the summary first, filling the gaps with its own guesses, and asks only where a wrong guess would change the work.
+- Asks in rounds, with questions numbered across the whole interview. Every question is a concrete choice with a suggested answer, so "yes" is often enough.
 - Shows a progress bar at the start of each round. It is a rough guide, so it has no numbers.
 - Skips what your request already answers. A complete request gets a summary to confirm and no questions.
 - Checks that the stated problem is the real one. If you ask for a green button and the button does not fit on a phone screen, it says so. The decision stays with you.

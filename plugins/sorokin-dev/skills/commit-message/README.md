@@ -21,6 +21,7 @@ Asked on first use and saved in `~/.config/sorokin-skills/config.toml`, section 
 | Key | Meaning | Default |
 |---|---|---|
 | `output` | `text`: title and body to paste; `command`: a ready `git add ... && git commit ...` | `text` |
+| `clipboard` | also copy the result to the clipboard: the whole command, or only the title in `text` mode | `false` |
 | `closes_footer` | add `Closes #123` when a task id is known | `true` |
 | `body_wrap` | wrap the body at 72 characters, or `0` for no wrapping | `72` |
 | `co_authored_by` | a `Co-Authored-By:` line to append, or `""` | `""` |

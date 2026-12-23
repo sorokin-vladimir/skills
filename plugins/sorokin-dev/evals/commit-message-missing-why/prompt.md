@@ -5,7 +5,7 @@ max_turns: 6
 allowed_tools: [Read, Glob, Grep, Skill]
 ---
 
-Commit message for the staged change, please. Settings: output text, closes_footer true, body_wrap 72, no co-author line. No shell available; git output below.
+Commit message for the staged change, please. Settings: output text, clipboard off, closes_footer true, body_wrap 72, no co-author line. No shell available; git output below.
 
 Branch: `main`
 

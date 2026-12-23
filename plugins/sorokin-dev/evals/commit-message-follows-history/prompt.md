@@ -5,7 +5,7 @@ max_turns: 6
 allowed_tools: [Read, Glob, Grep, Skill]
 ---
 
-Write a commit message. Settings: output text, closes_footer true, body_wrap 72, no co-author line. No shell for you; git output below.
+Write a commit message. Settings: output text, clipboard off, closes_footer true, body_wrap 72, no co-author line. No shell for you; git output below.
 
 Context: users asked to be able to export their notes; the export writes all notes into one Markdown file.
 

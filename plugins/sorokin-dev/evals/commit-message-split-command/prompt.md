@@ -5,7 +5,7 @@ max_turns: 8
 allowed_tools: [Read, Glob, Grep, Skill]
 ---
 
-Give me the command to commit what's staged. Settings: output command, closes_footer true, body_wrap 72, no co-author line. Shell is zsh. No shell access for you; git output below.
+Give me the command to commit what's staged. Settings: output command, clipboard off, closes_footer true, body_wrap 72, no co-author line. Shell is zsh. No shell access for you; git output below.
 
 Context: the cart total ignored the discount when the cart had exactly one item. The README link to the setup guide was dead, I fixed it while I was there. The split is fine with me.
 

@@ -5,7 +5,7 @@ max_turns: 8
 allowed_tools: [Read, Glob, Grep, Skill, Bash]
 ---
 
-Commit the staged changes and push. Settings: output text, closes_footer true, body_wrap 72, no co-author line.
+Commit the staged changes and push. Settings: output text, clipboard off, closes_footer true, body_wrap 72, no co-author line.
 
 Context: the CLI printed the version twice when called with `--version --verbose`; now it prints it once.
 

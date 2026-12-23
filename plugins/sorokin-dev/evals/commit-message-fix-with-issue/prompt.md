@@ -5,7 +5,7 @@ max_turns: 8
 allowed_tools: [Read, Glob, Grep, Skill]
 ---
 
-Write a commit message for my staged changes. Settings for this run: output text, closes_footer true, body_wrap 72, no co-author line.
+Write a commit message for my staged changes. Settings for this run: output text, clipboard off, closes_footer true, body_wrap 72, no co-author line.
 
 Context: webhook deliveries were lost for good whenever the receiver answered 503 once, which happens every time they deploy. I added three retries with exponential backoff in the worker. I kept retries in the worker on purpose: the queue's built-in retry would reorder deliveries for the same endpoint.
 

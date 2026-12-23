@@ -14,6 +14,7 @@ Read the `[commit_message]` section of `~/.config/sorokin-skills/config.toml`, t
 | Key | Values | Default |
 |---|---|---|
 | `output` | `"text"` or `"command"` | `"text"` |
+| `clipboard` | `true` or `false` | `false` |
 | `closes_footer` | `true` or `false` | `true` |
 | `body_wrap` | `72`, or `0` for no wrapping | `72` |
 | `co_authored_by` | the exact trailer line, `""` for none | `""` |
@@ -121,6 +122,7 @@ Consequences a reader of the code would miss but whoever deploys or upgrades nee
 
 - **Text mode:** the title in one code block, the body with footers in another, so each copies cleanly. Below them, the files to stage when they are not staged yet.
 - **Command mode:** follow [references/command-mode.md](references/command-mode.md).
+- **Clipboard:** when `clipboard` is `true`, also copy the command, or in text mode the title alone, following [references/clipboard.md](references/clipboard.md). When it is `false`, leave the clipboard untouched.
 
 When the person asked you to commit or push, deliver the message or command all the same, and say that running it is theirs.
 

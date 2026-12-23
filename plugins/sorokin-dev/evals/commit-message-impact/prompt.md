@@ -5,7 +5,7 @@ max_turns: 8
 allowed_tools: [Read, Glob, Grep, Skill]
 ---
 
-Write a commit message for what's staged. Settings: output text, closes_footer true, body_wrap 72, no co-author line. You have no shell; git output below.
+Write a commit message for what's staged. Settings: output text, clipboard off, closes_footer true, body_wrap 72, no co-author line. You have no shell; git output below.
 
 Context: searching notes by text was a LIKE query that took seconds on large accounts. Notes are now indexed in Meilisearch and search goes there. The migration only adds a column; nothing has to be run by hand, the indexer backfills on start.
 

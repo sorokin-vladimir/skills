@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.2 - 2026-12-23
+
+### Features
+
+- Add clipboard setting to commit-message
+
 ## 1.2.1 - 2026-12-20
 
 ### Features

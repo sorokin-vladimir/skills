@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.0 - 2026-12-24
+
+### Features
+
+- Add bulkhead to the marketplace
+
 ## 1.2.2 - 2026-12-23
 
 ### Features

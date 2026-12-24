@@ -26,7 +26,7 @@
         "url": "https://github.com/sorokin-vladimir/secret-guard.git",
         "path": "plugins/secret-guard"
       },
-      "description": "Tells the agent how to work when secret-guard keeps secret values out of its context.",
+      "description": "Deprecated, use bulkhead instead. Tells the agent how to work when secret-guard keeps secret values out of its context.",
       "category": "security",
       "keywords": [
         "secrets",

@@ -33,6 +33,21 @@
         "security",
         "dotenv"
       ]
+    },
+    {
+      "name": "bulkhead",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/sorokin-vladimir/bulkhead.git",
+        "path": "plugins/bulkhead"
+      },
+      "description": "Tells the agent how to work when bulkhead keeps secret values out of its context, and how to protect a file.",
+      "category": "security",
+      "keywords": [
+        "secrets",
+        "security",
+        "dotenv"
+      ]
     }
   ]
 }

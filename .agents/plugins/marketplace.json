@@ -31,6 +31,20 @@
         "authentication": "ON_INSTALL"
       },
       "category": "Coding"
+    },
+    {
+      "name": "bulkhead",
+      "description": "Tells the agent how to work when bulkhead keeps secret values out of its context, and how to protect a file.",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/sorokin-vladimir/bulkhead.git",
+        "path": "plugins/bulkhead"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Coding"
     }
   ]
 }
